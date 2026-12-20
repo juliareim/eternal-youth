@@ -64,7 +64,15 @@ async function loadMoodboard() {
         col.className = 'masonry-column';
         return col;
       });
-      figures.forEach((figure, index) => columns[index % count].append(figure));
+      // Distribute by estimated visual height, not image count.
+      // Square items have height 1× column width, portraits 4/3×.
+      const heights = Array(count).fill(0);
+      figures.forEach(figure => {
+        const shortest = heights.indexOf(Math.min(...heights));
+        columns[shortest].append(figure);
+        heights[shortest] += figure.classList.contains('square') ? 1 : 4 / 3;
+        heights[shortest] += 0.06; // approximate inter-image gap
+      });
       gallery.replaceChildren(...columns);
     }
 
