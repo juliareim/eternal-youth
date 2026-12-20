@@ -11,47 +11,75 @@
 async function loadMoodboard() {
   try {
     const response = await fetch('./moodboard.json');
+    if (!response.ok) throw new Error('Moodboard konnte nicht geladen werden');
+    const images = await response.json();
+    if (!Array.isArray(images)) throw new Error('Ungültige Bildliste');
 
-    if (!response.ok) {
-      throw new Error('Moodboard konnte nicht geladen werden');
+    const gallery = byId('gallery');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const animate = !reducedMotion && 'IntersectionObserver' in window;
+    const narrowScreen = window.matchMedia('(max-width: 650px)');
+
+    // Reserve all image slots from the start. One observer handles all images.
+    const observer = animate ? new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const figure = entry.target;
+        figure.dataset.inView = 'true';
+        revealIfReady(figure);
+        observer.unobserve(figure);
+      });
+    }, { threshold: 0.02, rootMargin: '220px 0px' }) : null;
+
+    function revealIfReady(figure) {
+      if (figure.dataset.inView !== 'true') return;
+      const img = figure.querySelector('img');
+      if (img.complete && img.naturalWidth > 0) img.classList.add('is-visible');
     }
 
-    const images = await response.json();
-    const gallery = byId('gallery');
-
-    gallery.replaceChildren();
-
-    images.forEach((image, index) => {
+    const figures = images.map((image, index) => {
       const figure = document.createElement('figure');
-
-      figure.className =
-        'gallery-item ' + (index % 4 === 0 ? 'square' : 'portrait');
+      figure.className = 'gallery-item ' + (index % 4 === 0 ? 'square' : 'portrait');
 
       const img = document.createElement('img');
-      img.src = new URL(image, document.baseURI).href;
       img.alt = 'Vampirische Inspiration';
-      img.loading = 'lazy';
+      img.loading = index < 12 ? 'eager' : 'lazy';
+      img.decoding = 'async';
+      if (animate) img.classList.add('scroll-enter');
+
+      img.addEventListener('load', () => revealIfReady(figure), { once: true });
+      img.addEventListener('error', () => img.classList.add('is-visible'), { once: true });
 
       figure.append(img);
-      gallery.append(figure);
-
-      // Damit neue Bilder ebenfalls animiert erscheinen
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        figure.classList.add('reveal');
-
-        const observer = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('appeared');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.08 });
-
-        observer.observe(figure);
-      }
+      img.src = new URL(image, document.baseURI).href;
+      return figure;
     });
 
+    // Independent columns avoid Safari's automatic CSS-column balancing.
+    // Reuse existing image elements when rotating or resizing the screen.
+    function arrangeColumns() {
+      const count = narrowScreen.matches ? 2 : 3;
+      const columns = Array.from({ length: count }, () => {
+        const col = document.createElement('div');
+        col.className = 'masonry-column';
+        return col;
+      });
+      // Distribute by estimated visual height, not image count.
+      // Square items have height 1× column width, portraits 4/3×.
+      const heights = Array(count).fill(0);
+      figures.forEach(figure => {
+        const shortest = heights.indexOf(Math.min(...heights));
+        columns[shortest].append(figure);
+        heights[shortest] += figure.classList.contains('square') ? 1 : 4 / 3;
+        heights[shortest] += 0.06; // approximate inter-image gap
+      });
+      gallery.replaceChildren(...columns);
+    }
+
+    arrangeColumns();
+    narrowScreen.addEventListener?.('change', arrangeColumns);
+
+    if (observer) figures.forEach(figure => observer.observe(figure));
   } catch (error) {
     console.error('Fehler beim Laden des Moodboards:', error);
   }
@@ -88,7 +116,7 @@ const obs = new IntersectionObserver(entries => {
 }, { threshold: 0.08 });
 
 document.querySelectorAll(
-  '.letter,.details,.quote-section,.dress,.mood,.rsvp'
+  '.letter,.details,.quote-section,.dress,.rsvp'
 ).forEach(el => {
   el.classList.add('reveal');
   obs.observe(el);

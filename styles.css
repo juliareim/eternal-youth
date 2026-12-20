@@ -24,3 +24,79 @@
   visibility: visible !important;
   transform: none !important;
 }
+
+/* Subtle alternating scroll entrance; movement uses composited transforms only. */
+.gallery-item img { height: auto; opacity: 1; }
+.gallery-item img.scroll-enter {
+  opacity: 0;
+  transform: translate3d(-10px, 12px, 0);
+  transition: opacity .85s ease, transform .85s cubic-bezier(.2,.7,.25,1);
+}
+.gallery-item:nth-child(3n + 2) img.scroll-enter { transform: translate3d(10px, 10px, 0); }
+.gallery-item:nth-child(3n) img.scroll-enter { transform: translate3d(0, 14px, 0); }
+.gallery-item img.scroll-enter.is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
+@media (hover: hover) {
+  .gallery-item:hover img.scroll-enter.is-visible { transform: scale(1.035); }
+}
+.ui-arrow { width: 18px; height: 18px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
+.arrow-slot { display: inline-flex; align-items: center; }
+.topbar-link .ui-arrow, .text-link .ui-arrow, .rsvp-button .ui-arrow { width: 15px; height: 15px; margin-left: 6px; }
+.mood-skip { display: flex; width: fit-content; align-items: center; justify-content: center; gap: 12px; margin: -35px auto 42px; padding: 8px; color: var(--muted); font: 500 10px 'DM Sans', sans-serif; letter-spacing: .15em; border-bottom: 1px solid var(--line); }
+.mood-skip:hover, .mood-skip:focus-visible { color: var(--ivory); border-color: var(--ivory); }
+@media (prefers-reduced-motion: reduce) {
+  .gallery-item img.scroll-enter { opacity: 1; transform: none; transition: none; }
+}
+
+/* Stable masonry slots: image downloads must never change column heights. */
+#gallery .gallery-item {
+  display: block;
+  width: 100%;
+  margin-bottom: 14px;
+  overflow: hidden;
+  position: relative;
+  contain: layout;
+}
+#gallery .gallery-item.portrait { aspect-ratio: 3 / 4; }
+#gallery .gallery-item.square { aspect-ratio: 1 / 1; }
+#gallery .gallery-item img,
+#gallery .gallery-item img.scroll-enter {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 650px) {
+  #gallery .gallery-item { margin-bottom: 10px; }
+}
+
+/* Explicit independent columns instead of CSS multi-column balancing.
+   Each column keeps its own reserved image slots while files load. */
+#gallery.masonry {
+  columns: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+}
+#gallery .masonry-column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 14px;
+}
+#gallery .gallery-item { margin: 0; }
+@media (max-width: 650px) {
+  #gallery.masonry { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  #gallery .masonry-column { gap: 10px; }
+}
+
+/* Visibility state wins over the alternating entrance offsets. */
+#gallery .gallery-item img.scroll-enter.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+@media (hover: hover) {
+  #gallery .gallery-item:hover img.scroll-enter.is-visible { transform: scale(1.035); }
+}
