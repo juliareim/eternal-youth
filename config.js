@@ -1,7 +1,7 @@
 /* Daten hier ändern. Achtung: Diese Datei ist auf GitHub Pages öffentlich einsehbar. */
 window.INVITATION = {
   date: 'Samstag, 24. April 2027', time: 'Ab 17:00 Uhr',
-  place: 'Bei mir Zuhause', address: 'tbd',
+  place: 'Bei mir Zuhause', address: 'Herriotstr. 5 60528 Frankfurt am Main',
   rsvpDeadline: '14. März 2027',
   rsvpEmail: 'juliareim@hotmail.de', // Hier deine E-Mail-Adresse eintragen, um den E-Mail-RSVP zu aktivieren.
   hotel: { name: 'Motel One Frankfurt Airport', checkin: '24. April, ab 15:00 Uhr', checkout: '25. April, bis 12:00 Uhr' },
