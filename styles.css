@@ -70,3 +70,24 @@
 @media (max-width: 650px) {
   #gallery .gallery-item { margin-bottom: 10px; }
 }
+
+/* Explicit independent columns instead of CSS multi-column balancing.
+   Each column keeps its own reserved image slots while files load. */
+#gallery.masonry {
+  columns: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+}
+#gallery .masonry-column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 14px;
+}
+#gallery .gallery-item { margin: 0; }
+@media (max-width: 650px) {
+  #gallery.masonry { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  #gallery .masonry-column { gap: 10px; }
+}
