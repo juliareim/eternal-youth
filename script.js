@@ -12,59 +12,66 @@ async function loadMoodboard() {
   try {
     const response = await fetch('./moodboard.json');
     if (!response.ok) throw new Error('Moodboard konnte nicht geladen werden');
-
     const images = await response.json();
     if (!Array.isArray(images)) throw new Error('Ungültige Bildliste');
 
     const gallery = byId('gallery');
-    gallery.replaceChildren();
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const animate = !reduceMotion && 'IntersectionObserver' in window;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const animate = !reducedMotion && 'IntersectionObserver' in window;
+    const narrowScreen = window.matchMedia('(max-width: 650px)');
 
-    const revealWhenReady = (figure) => {
-      if (figure.dataset.inView !== 'true') return;
-      const img = figure.querySelector('img');
-      if (img.complete) img.classList.add('is-visible');
-    };
-
-    // One observer for all photos, not a separate observer per image.
+    // Reserve all image slots from the start. One observer handles all images.
     const observer = animate ? new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         const figure = entry.target;
         figure.dataset.inView = 'true';
-        revealWhenReady(figure);
+        revealIfReady(figure);
         observer.unobserve(figure);
       });
-    }, { threshold: 0.06, rootMargin: '70px 0px' }) : null;
+    }, { threshold: 0.02, rootMargin: '220px 0px' }) : null;
 
-    const fragment = document.createDocumentFragment();
-    images.forEach((image, index) => {
+    function revealIfReady(figure) {
+      if (figure.dataset.inView !== 'true') return;
+      const img = figure.querySelector('img');
+      if (img.complete && img.naturalWidth > 0) img.classList.add('is-visible');
+    }
+
+    const figures = images.map((image, index) => {
       const figure = document.createElement('figure');
       figure.className = 'gallery-item ' + (index % 4 === 0 ? 'square' : 'portrait');
 
       const img = document.createElement('img');
       img.alt = 'Vampirische Inspiration';
-      img.loading = index < 6 ? 'eager' : 'lazy';
+      img.loading = index < 12 ? 'eager' : 'lazy';
       img.decoding = 'async';
       if (animate) img.classList.add('scroll-enter');
 
-      img.addEventListener('load', () => revealWhenReady(figure), { once: true });
-      img.addEventListener('error', () => {
-        // Never hide a broken image's fallback text.
-        img.classList.add('is-visible');
-      }, { once: true });
+      img.addEventListener('load', () => revealIfReady(figure), { once: true });
+      img.addEventListener('error', () => img.classList.add('is-visible'), { once: true });
 
       figure.append(img);
-      fragment.append(figure);
       img.src = new URL(image, document.baseURI).href;
+      return figure;
     });
 
-    gallery.append(fragment);
-
-    if (observer) {
-      gallery.querySelectorAll('.gallery-item').forEach(figure => observer.observe(figure));
+    // Independent columns avoid Safari's automatic CSS-column balancing.
+    // Reuse existing image elements when rotating or resizing the screen.
+    function arrangeColumns() {
+      const count = narrowScreen.matches ? 2 : 3;
+      const columns = Array.from({ length: count }, () => {
+        const col = document.createElement('div');
+        col.className = 'masonry-column';
+        return col;
+      });
+      figures.forEach((figure, index) => columns[index % count].append(figure));
+      gallery.replaceChildren(...columns);
     }
+
+    arrangeColumns();
+    narrowScreen.addEventListener?.('change', arrangeColumns);
+
+    if (observer) figures.forEach(figure => observer.observe(figure));
   } catch (error) {
     console.error('Fehler beim Laden des Moodboards:', error);
   }
