@@ -91,3 +91,12 @@
   #gallery.masonry { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   #gallery .masonry-column { gap: 10px; }
 }
+
+/* Visibility state wins over the alternating entrance offsets. */
+#gallery .gallery-item img.scroll-enter.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+@media (hover: hover) {
+  #gallery .gallery-item:hover img.scroll-enter.is-visible { transform: scale(1.035); }
+}
