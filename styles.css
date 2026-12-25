@@ -139,4 +139,4 @@
 .reply-choices label.pair-partial-choice { grid-column: 1 / -1; }
 .reply-choices label[hidden], #pair-attendee[hidden] { display: none !important; }
 .reply-choices label.pair-partial-choice > span { min-height: 82px; }
-.reply-choices label span span { display: contents; }
+.reply-choices label > span > strong { font: inherit; color: inherit; }
