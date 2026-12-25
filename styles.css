@@ -134,3 +134,7 @@
   .literary-interlude { padding: 10px 24px 55px; }
   .closing-literary { padding: 10px 24px 70px; }
 }
+
+/* Pair-only RSVP choice stays hidden on individual invitations. */
+#partial-option[hidden] { display: none !important; }
+#partial-option { grid-column: 1 / -1; }
