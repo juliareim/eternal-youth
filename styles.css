@@ -134,3 +134,9 @@
   .literary-interlude { padding: 10px 24px 55px; }
   .closing-literary { padding: 10px 24px 70px; }
 }
+
+/* Pair RSVP: retain existing reply-card design on desktop and mobile. */
+.reply-choices label.pair-partial-choice { grid-column: 1 / -1; }
+.reply-choices label[hidden], #pair-attendee[hidden] { display: none !important; }
+.reply-choices label.pair-partial-choice > span { min-height: 82px; }
+.reply-choices label > span > strong { font: inherit; color: inherit; }
