@@ -5,17 +5,22 @@ window.INVITATION = {
   rsvpDeadline: '14. März 2027',
   rsvpEmail: 'juliareim@hotmail.de', // Hier deine E-Mail-Adresse eintragen, um den E-Mail-RSVP zu aktivieren.
   hotel: { name: 'Motel One Frankfurt Airport', checkin: '24. April, ab 15:00 Uhr', checkout: '25. April, bis 12:00 Uhr' },
-  // Ein Link pro Paar, mit gemeinsamer RSVP. 'hotel' = vier reservierte Doppelzimmer.
-  // Anreden und Teilnehmer können hier einzeln angepasst werden.
+  // Beispielprofile – vor dem Versand durch deine echten Gästecodes ersetzen.
+  // Unterkunft: 'hotel', 'home' oder 'none'. 'hotel' für drei reservierte Doppelzimmer.
   guests: {
-    huyen: { names: ['Huyen', 'Stefan'], greeting: 'Liebe Huyen, lieber Stefan', accommodation: 'none', partySize: 2 },
-    william: { names: ['William', 'Katharina'], greeting: 'Lieber William, liebe Katharina', accommodation: 'hotel', partySize: 2 },
-    jana: { names: ['Jana', 'Leon'], greeting: 'Liebe Jana, lieber Leon', accommodation: 'hotel', partySize: 2 },
-    alexandra: { names: ['Alexandra', 'Dennis'], greeting: 'Liebe Alexandra, lieber Dennis', accommodation: 'hotel', partySize: 2 },
-    alina: { names: ['Alina', 'Ramadan'], greeting: 'Liebe Alina, lieber Ramadan', accommodation: 'hotel', partySize: 2 },
+    alexandra: { name: 'Alexandra', salutation: 'Liebe', accommodation: 'hotel', partySize: 2 },
+    dennis: { name: 'Dennis', salutation: 'Lieber', accommodation: 'hotel', partySize: 2 },
+    katharina: { name: 'Katharina', salutation: 'Liebe', accommodation: 'hotel', partySize: 2 },
+    william: { name: 'William', salutation: 'Lieber', accommodation: 'hotel', partySize: 2 },
+    jana: { name: 'Jana', salutation: 'Liebe', accommodation: 'hotel', partySize: 2 },
+    leon: { name: 'Leon', salutation: 'Lieber', accommodation: 'hotel', partySize: 2 },
+    alina: { name: 'Alina', salutation: 'Liebe', accommodation: 'hotel', partySize: 2 },
+    ramadan: { name: 'Ramadan', salutation: 'Lieber', accommodation: 'hotel', partySize: 2 },
     daria: { name: 'Daria', salutation: 'Liebe', accommodation: 'home', partySize: 1 },
     maria: { name: 'Maria', salutation: 'Liebe', accommodation: 'home', partySize: 1 },
-    dmitry: { name: 'Dmitry', salutation: 'Lieber', accommodation: 'none', partySize: 1 }
+    dmitry: { name: 'Dmitry', salutation: 'Lieber', accommodation: 'none', partySize: 1 },
+    huyen: { name: 'Huyen', salutation: 'Liebe', accommodation: 'none', partySize: 2 },
+    stefan: { name: 'Stefan', salutation: 'Lieber', accommodation: 'none', partySize: 2 }
   },
   // Lokale Illustrationen als Platzhalter. Später eigene/rechtmäßig genutzte Bilder ergänzen.
   gallery: [
