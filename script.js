@@ -144,10 +144,10 @@ loadMoodboard();
    if(byId('note').value.trim())rows.push('Nachricht: '+byId('note').value.trim());
    rows.push('','Liebe Grüße',displayName);
    const email=c.rsvpEmail||'';
-   if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){
+   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
      byId('rsvp-feedback').textContent='Noch keine Empfängeradresse hinterlegt: Bitte zuerst rsvpEmail in config.js eintragen. Die Antwort wurde nicht versendet.';return;
    }
-   location.href='mailto:'+encodeURIComponent(email)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(rows.join('\\n'));
+   location.href='mailto:'+encodeURIComponent(email)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(rows.join('\n'));
    byId('rsvp-feedback').textContent='Dein E-Mail-Programm wurde geöffnet. Bitte die Nachricht dort absenden – erst dann erhält Julia deine Antwort.';
  });
 if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
