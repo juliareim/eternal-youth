@@ -3,6 +3,7 @@
  const key=new URLSearchParams(location.search).get('guest')?.toLowerCase().trim()||'';
  const raw=Object.prototype.hasOwnProperty.call(c.guests||{},key)?c.guests[key]:null;
  const guest=typeof raw==='string'?{name:raw,accommodation:'none',partySize:1}:raw;
+ byId('guest-salutation').textContent=guest?.salutation||'Hallo';
  byId('guest-name').textContent=guest?.name||'du';
  byId('guest-callout').textContent='Du gehörst dazu.';
  byId('event-date').textContent=c.date||'Datum folgt';byId('event-time').textContent=c.time||'Uhrzeit folgt';
