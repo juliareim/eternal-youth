@@ -7,6 +7,7 @@
  const displayName=isCouple?guest.names.join(' & '):(guest?.name||'Ein Gast');
  byId('guest-salutation').textContent=isCouple?(guest.greeting||guest.names.join(' und ')):(guest?.salutation||'Hallo');
  byId('guest-name').textContent=isCouple?'':(guest?.name||'du');
+ if(isCouple) byId('guest-salutation').parentElement.textContent=guest.greeting+',';
  byId('guest-callout').textContent=isCouple?'Ihr gehört dazu.':'Du gehörst dazu.';
  byId('letter-ending').textContent=isCouple?'Es würde mich freuen, wenn ihr meiner Einladung folgt und mit mir auf mein neues Jahrzehnt anstoßt.':'Es würde mich freuen, wenn du meiner Einladung folgst und mit mir auf mein neues Jahrzehnt anstößt.';
  if(isCouple){
